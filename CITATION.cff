@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Agent Oversight Protocol (AOP)"
+message: "If you implement, reference, or build on this protocol, please cite it."
+type: software
+authors:
+  - family-names: "Hunt"
+    given-names: "William"
+repository-code: "https://github.com/DistrictOfRyan/agent-oversight-protocol"
+abstract: >-
+  A vendor-neutral, verifiable standard for supervising autonomous AI agents.
+  AOP specifies the oversight loop (observe, gate, escalate, revive) with a
+  tamper-evident audit log and one normative invariant: an irreversible action
+  may never be auto-approved. It maps to EU AI Act Art. 14/73, the NIST AI Agent
+  Standards Initiative, and ISO/IEC 42001, and ships a dependency-free conformance
+  suite with reference implementations in Python and JavaScript.
+keywords:
+  - AI agents
+  - AI oversight
+  - AI governance
+  - autonomous agents
+  - conformance
+  - EU AI Act
+license: CC-BY-4.0
+version: "0.2"
+date-released: "2026-06-03"

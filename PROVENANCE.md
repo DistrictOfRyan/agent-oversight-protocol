@@ -1,20 +1,30 @@
-# Provenance — Agent Oversight Protocol (AOP) v0.1
+# Provenance — Agent Oversight Protocol (AOP)
 
 - **Author:** W. Hunt
-- **First authored / published:** 2026-06-03
-- **Document:** AGENT-OVERSIGHT-PROTOCOL.md
-- **SHA-256 (priority anchor):** `7624801ebf77ed7cd0e41dd30c5bd6326478c99925b20740278f947824d02b17`
+- **License:** open, attribution to W. Hunt (CC BY 4.0)
 - **Companion standard:** OCHP v0.1 (PROTOCOL.md, same repo)
-- **Reference implementation:** HELM (AI Fleet Supervisor)
-- **License:** open, attribution to W. Hunt
+- **Reference implementation:** HELM (AI Fleet Supervisor) — Python, L3
 
-The SHA-256 above fixes the exact byte content of v0.1 at this date. Re-hashing the
-published document MUST reproduce this value; any difference means the text changed
-after this anchor. To make the priority claim public and non-repudiable, publish the
-document at a dated public URL and (optionally) anchor this hash via OpenTimestamps.
+## Current version
+
+- **v0.2** — published 2026-06-03 — `AGENT-OVERSIGHT-PROTOCOL.md`
+- **SHA-256 (priority anchor):** `0e4bd677012afca72d51c91626c7ae053189c84cc9945249ecde4507968bf6b7`
+
+Additive over v0.1 (multi-agent oversight; full-L3 reference impl; Python + JS
+emitters). Re-hashing the published document MUST reproduce this value; any
+difference means the text changed after this anchor.
+
+## Version history
+
+- **v0.1** — published 2026-06-03 — SHA-256
+  `7624801ebf77ed7cd0e41dd30c5bd6326478c99925b20740278f947824d02b17`
+  Preserved immutably at the `v0.1` git tag / GitHub release. This original
+  priority anchor is unaffected by later versions.
 
 ## Conformance (verified 2026-06-03)
-All four AOP object schemas validate; both normative invariants enforce under
-jsonschema:
-- gate-decision: irreversible action cannot be `allow` (AOP s4) — rejected as required.
-- incident: serious/critical severity forces `reportable:true` (EU AI Act Art. 73) — rejected as required.
+All AOP object schemas validate; both normative invariants enforce, the hash-chained
+audit log verifies, and portable consent-receipts verify independently:
+- gate-decision: irreversible action cannot be `allow` (AOP §4) — rejected as required.
+- incident: serious/critical severity forces `reportable:true` (EU AI Act Art. 73).
+- Python and JavaScript emitters produce byte-identical audit chains.
+- HELM's emitted output certifies L3 (incident + portable receipt verified).

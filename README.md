@@ -72,8 +72,11 @@ python conformance.py selftest        # proves both invariants + audit-chain + t
 python reference_demo.py              # emits a full oversight episode, certifies it L3
 python conformance.py certify --dir <folder-of-an-implementation's-output>
 python conformance.py validate --type gate-decision --file my-decision.json
+
+# cross-language proof: the JavaScript emitter's output certifies under Python
+node examples/minimal_emitter.mjs && python conformance.py certify --dir examples/_min_js
 ```
-No third-party dependencies — stdlib only.
+No third-party dependencies — stdlib only (Python 3 or Node).
 
 ## Implement it
 

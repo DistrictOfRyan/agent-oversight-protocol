@@ -1,4 +1,4 @@
-# Agent Oversight Protocol (AOP) v0.1
+# Agent Oversight Protocol (AOP) v0.2
 
 > A vendor-neutral protocol for **supervising autonomous AI agents**. Where its
 > companion OCHP standardizes *consent and handoff* (how an agent asks a human to
@@ -12,9 +12,11 @@
 > third-party-verifiable answer — the way "is this connection encrypted?" resolves
 > to TLS — regardless of who built the agent or the overseer.
 
-Status: DRAFT v0.1 · Companion standard: OCHP v0.1 (`PROTOCOL.md`, this repo) ·
-Reference implementation: **HELM** (AI Fleet Supervisor for Claude Desktop) ·
-License: open, attribution to W. Hunt · First published: 2026-06-03.
+Status: DRAFT v0.2 (additive over v0.1; backward-compatible) · Companion standard:
+OCHP v0.1 (`PROTOCOL.md`, this repo) · Reference implementations: **HELM** (AI Fleet
+Supervisor for Claude Desktop, Python, L3) and a JavaScript example emitter — both
+produce byte-identical audit chains · License: open, attribution to W. Hunt ·
+First published: 2026-06-03 (v0.1); v0.2: 2026-06-03.
 
 ---
 
@@ -200,8 +202,10 @@ byproduct, the evidence these regimes require.
   produces OCHP `consent-receipt`-style portable proofs an independent verifier
   accepts.
 An implementation claiming a level MUST pass the AOP conformance suite at that
-level. HELM is the reference L2 implementation, with L3 incident-records on the
-roadmap.
+level. HELM is the reference **L3** implementation — it emits `incident` records
+and portable `consent-receipt` proofs that an independent verifier accepts. A
+JavaScript example emitter produces byte-identical audit chains, demonstrating the
+protocol is language-independent (the conformance suite certifies its output).
 
 ## 9. Security model
 - Inherits OCHP §7: secrets MUST NOT appear in any object; the chain provides
@@ -216,9 +220,36 @@ backward-compatible. A verifier MUST reject objects whose major version it does 
 implement. AOP and OCHP version independently but are co-designed; an AOP overseer
 SHOULD implement OCHP at L2 or higher.
 
+## 11. Multi-agent oversight (fleet) — added in v0.2
+A single overseer often supervises many agents at once (a "fleet"). v0.2 makes that
+first-class without new object types — `observation`, `gate-decision`, and `revival`
+already carry an `agent` field. Rules:
+
+- **Per-agent isolation.** Each supervised agent has its own logical identity in the
+  `agent` field. The §4 irreversibility invariant and gate posture apply per agent;
+  one agent's autonomy level never relaxes another's.
+- **One chain, or one per agent — but never cross-contaminated.** An overseer MAY
+  keep a single hash-chained audit log for the whole fleet (entries interleaved, each
+  carrying its `agent`) OR one chain per agent. A portable `consent-receipt` MUST
+  resolve unambiguously to one agent's events; a verifier MUST be able to confirm an
+  event belongs to the claimed agent from the entry payload alone.
+- **No cross-agent auto-approval.** An overseer MUST NOT use a mandate or context
+  observed for agent A to auto-approve an action for agent B. Authority is scoped to
+  the agent it was granted for.
+- **Fleet self-verification.** §6 self-verification applies to *every* supervised
+  agent; an overseer MUST escalate if it loses observability of any agent in the
+  fleet, not only when it loses all of them.
+
+This is informative about topology and normative about isolation: the failure mode a
+fleet introduces is authority or observation bleeding across agents, and v0.2
+forbids exactly that. (HELM's multi-machine fleet view is the reference behavior.)
+
 ---
 
 ### Provenance
 First authored and published 2026-06-03 by W. Hunt as an open standard, companion
-to OCHP v0.1. Reference implementation: HELM. Priority is anchored by the SHA-256
-of this document recorded at publication; see the accompanying provenance note.
+to OCHP v0.1. v0.2 (2026-06-03) is additive and backward-compatible (multi-agent
+oversight; full-L3 reference implementation; Python + JavaScript emitters).
+Reference implementation: HELM. Each version's priority is anchored by the SHA-256
+of this document at that version, recorded in `PROVENANCE.md`; the immutable v0.1
+release tag preserves the original.

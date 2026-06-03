@@ -132,6 +132,28 @@ def verify_chain(entries: list[dict]) -> tuple[bool, str]:
     return True, prev
 
 
+# ---- portable receipt verification (L3 — the network property) -------------
+def verify_receipt(rec: dict) -> tuple[bool, str]:
+    """Verify an OCHP consent-receipt: a self-contained proof that an oversight
+    event sits in a chain terminating at a published head, without the producer's
+    database. This is what makes 'this agent is supervised' checkable by anyone."""
+    errs = validate_object("consent-receipt", rec)
+    if errs:
+        return False, "; ".join(errs)
+    entry = rec["entry"]
+    body = {k: entry[k] for k in ("seq", "ts", "kind", "prev", "payload")}
+    if hashlib.sha256((entry["prev"] + _canon(body)).encode("utf-8")).hexdigest() != entry.get("hash"):
+        return False, "entry hash invalid"
+    link = rec.get("link") or []
+    if not link:
+        return (entry["hash"] == rec["chain_head"]), "receipt is the head"
+    if link[0] != entry["hash"]:
+        return False, "link does not start at entry hash"
+    if link[-1] != rec["chain_head"]:
+        return False, "link does not terminate at chain_head"
+    return True, "verified to chain_head"
+
+
 # ---- commands --------------------------------------------------------------
 def cmd_validate(a):
     obj = json.loads(Path(a.file).read_text(encoding="utf-8"))
@@ -167,17 +189,26 @@ def cmd_certify(a):
         l2_ok = ok
         report["checks"]["L2_supervisor"] = {"chain_ok": ok, "info": info, "entries": len(entries)}
 
-    # L3 Accountable — incident records valid (incl. Art. 73 invariant)
+    # L3 Accountable — incident records valid (Art. 73) + portable receipts verify
     l3_ok = None
     inc_files = list(d.glob("*.incident.json"))
-    if inc_files:
+    rec_files = list(d.glob("*.receipt.json"))
+    if inc_files or rec_files:
         ie = []
         for f in inc_files:
             e = validate_object("incident", json.loads(f.read_text(encoding="utf-8")))
             if e:
                 ie.append({f.name: e})
-        l3_ok = not ie
-        report["checks"]["L3_accountable"] = {"incidents": len(inc_files), "errors": ie}
+        rr = []
+        for f in rec_files:
+            ok, info = verify_receipt(json.loads(f.read_text(encoding="utf-8")))
+            rr.append({f.name: {"ok": ok, "info": info}})
+        recs_ok = all(list(r.values())[0]["ok"] for r in rr) if rr else True
+        l3_ok = (not ie) and recs_ok
+        report["checks"]["L3_accountable"] = {"incidents": len(inc_files),
+                                              "incident_errors": ie,
+                                              "receipts": len(rec_files), "receipts_ok": recs_ok,
+                                              "receipt_results": rr}
 
     level = None
     if l1_files and not l1_errs:
@@ -237,10 +268,20 @@ def cmd_selftest(_):
     assert ok and head == h1
     assert not verify_chain([e0, dict(e1, payload={"x": 9})])[0]  # tamper rejected
 
+    # portable receipt (L3): a third party verifies e0 sits in a chain ending at h1
+    receipt = {"type": "consent-receipt", "ochp": "0.1", "subject": "e0",
+               "entry": e0, "chain_head": h1, "head_seq": 1, "link": [e0["hash"], h1]}
+    rok, info = verify_receipt(receipt)
+    assert rok, info
+    bad_rec = json.loads(json.dumps(receipt))
+    bad_rec["entry"]["payload"] = {"x": 999}  # tampered
+    assert not verify_receipt(bad_rec)[0]
+
     print("[ok] schema validation (observation/gate-decision/revival/incident)")
     print("[ok] INVARIANT §4: irreversible action can never be 'allow'")
     print("[ok] INVARIANT Art.73: serious/critical incident must be reportable")
     print("[ok] bounded revival + hash-chained audit log + tamper rejection")
+    print("[ok] portable consent-receipt verify + tamper rejection (L3)")
     print("\nALL AOP CONFORMANCE SELFTESTS PASSED")
     return 0
 
