@@ -41,6 +41,8 @@ require as a byproduct.
 | [`AGENT-OVERSIGHT-PROTOCOL.md`](AGENT-OVERSIGHT-PROTOCOL.md) | The AOP v0.1 specification (normative) |
 | [`OCHP.md`](OCHP.md) | Companion: Open Consent & Handoff Protocol (the human-in-the-loop layer AOP invokes) |
 | [`schema/`](schema/) | JSON Schemas for all object types (machine-checkable) |
+| [`conformance.py`](conformance.py) | Dependency-free conformance suite (validate / certify / selftest) |
+| [`reference_demo.py`](reference_demo.py) | A complete, self-certifying L3 oversight episode |
 | [`PROVENANCE.md`](PROVENANCE.md) | Authorship + SHA-256 priority anchor |
 
 ## Conformance
@@ -55,7 +57,17 @@ require as a byproduct.
 The two normative invariants are encoded in the schemas and machine-verifiable: an
 irreversible action can never be `allow`, and a serious incident is always
 `reportable`. Reference implementation: **HELM** (an AI fleet supervisor for
-Claude Desktop), the reference L2 implementation.
+Claude Desktop) — its policy engine already enforces the §4 floor, and its emitted
+oversight records certify as **AOP L3** under the suite below.
+
+### Verify it yourself
+```bash
+python conformance.py selftest        # proves both invariants + audit-chain + tamper rejection
+python reference_demo.py              # emits a full oversight episode, certifies it L3
+python conformance.py certify --dir <folder-of-an-implementation's-output>
+python conformance.py validate --type gate-decision --file my-decision.json
+```
+No third-party dependencies — stdlib only.
 
 ## Status
 
