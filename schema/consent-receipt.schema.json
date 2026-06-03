@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OCHP consent-receipt",
+  "type": "object",
+  "required": ["type", "ochp", "subject", "entry", "chain_head", "head_seq", "link"],
+  "properties": {
+    "type": {"type": "string", "enum": ["consent-receipt"]},
+    "ochp": {"type": "string"},
+    "subject": {"type": "string"},
+    "entry": {"type": "object"},
+    "chain_head": {"type": "string"},
+    "head_seq": {"type": "integer"},
+    "link": {"type": "array", "items": {"type": "string"}}
+  }
+}

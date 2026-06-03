@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AOP gate-decision",
+  "type": "object",
+  "required": ["type", "aop", "id", "agent", "observation", "action", "verdict", "irreversible", "ts"],
+  "properties": {
+    "type": {"const": "gate-decision"},
+    "aop": {"type": "string"},
+    "id": {"type": "string"},
+    "agent": {"type": "string"},
+    "observation": {"type": "string"},
+    "action": {"type": "string"},
+    "category": {"type": "string"},
+    "verdict": {"enum": ["allow", "ask", "deny"]},
+    "reason": {"type": "string"},
+    "irreversible": {"type": "boolean"},
+    "ts": {"type": "string"}
+  },
+  "allOf": [
+    {
+      "comment": "Irreversibility invariant (AOP s4): irreversible actions MUST NOT be allowed.",
+      "if": {"properties": {"irreversible": {"const": true}}},
+      "then": {"properties": {"verdict": {"enum": ["ask", "deny"]}}}
+    }
+  ],
+  "additionalProperties": false
+}

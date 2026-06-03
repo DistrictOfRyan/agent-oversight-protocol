@@ -1,0 +1,69 @@
+# Agent Oversight Protocol (AOP)
+
+**A vendor-neutral, verifiable standard for supervising autonomous AI agents.**
+
+When an AI agent takes real-world actions without a human watching each step, one
+question matters: *is it supervised?* AOP makes that question resolve to a
+canonical, portable, third-party-verifiable answer — the way "is this connection
+encrypted?" resolves to TLS — regardless of who built the agent or the overseer.
+
+AOP standardizes the **oversight loop**:
+
+```
+OBSERVE → GATE → ESCALATE → REVIVE   (every step → tamper-evident audit record)
+```
+
+- **Observe** — watch the agent's state and the actions it's about to take.
+- **Gate** — allow / ask / deny each action. *Irreversible actions are never
+  auto-approved.*
+- **Escalate** — hand decisions a human must make to that human (via the companion
+  **OCHP** consent/handoff standard).
+- **Revive** — bounded recovery when an agent stalls, never an infinite loop.
+
+## Why now
+
+Three governance regimes are converging on exactly this gap, none designed for
+agentic AI:
+
+- **EU AI Act** — human-oversight (Art. 14) and 15-day serious-incident reporting
+  (Art. 73) activate **2026-08-02**.
+- **NIST** — launched a dedicated autonomous-AI-agent standards initiative (Feb 2026).
+- **ISO/IEC 42001** — AI management-system certification as a procurement gate.
+
+AOP's object types map directly to these controls (see the crosswalk in the spec):
+a system that emits conformant AOP records produces the evidence these regimes
+require as a byproduct.
+
+## What's here
+
+| File | What it is |
+|---|---|
+| [`AGENT-OVERSIGHT-PROTOCOL.md`](AGENT-OVERSIGHT-PROTOCOL.md) | The AOP v0.1 specification (normative) |
+| [`OCHP.md`](OCHP.md) | Companion: Open Consent & Handoff Protocol (the human-in-the-loop layer AOP invokes) |
+| [`schema/`](schema/) | JSON Schemas for all object types (machine-checkable) |
+| [`PROVENANCE.md`](PROVENANCE.md) | Authorship + SHA-256 priority anchor |
+
+## Conformance
+
+- **L1 Observer** — emits valid `observation` + `gate-decision` (incl. the
+  irreversibility invariant).
+- **L2 Supervisor** — adds a hash-chained audit log, `revival` records, and OCHP
+  `handoff` on every `ask`.
+- **L3 Accountable** — adds `incident` records and portable, independently
+  verifiable proofs.
+
+The two normative invariants are encoded in the schemas and machine-verifiable: an
+irreversible action can never be `allow`, and a serious incident is always
+`reportable`. Reference implementation: **HELM** (an AI fleet supervisor for
+Claude Desktop), the reference L2 implementation.
+
+## Status
+
+DRAFT v0.1 — published 2026-06-03. Minor versions are additive and
+backward-compatible. Feedback, implementations, and conformance reports welcome via
+issues.
+
+## License
+
+Specification text and schemas: [CC BY 4.0](LICENSE) — free to implement, adapt,
+and redistribute with attribution to W. Hunt.

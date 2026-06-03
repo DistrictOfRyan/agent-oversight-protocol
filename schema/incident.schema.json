@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AOP incident",
+  "type": "object",
+  "required": ["type", "aop", "id", "agent", "severity", "detected", "category", "summary", "audit_ref", "reportable"],
+  "properties": {
+    "type": {"const": "incident"},
+    "aop": {"type": "string"},
+    "id": {"type": "string"},
+    "agent": {"type": "string"},
+    "severity": {"enum": ["low", "serious", "critical"]},
+    "detected": {"type": "string"},
+    "category": {"type": "string"},
+    "summary": {"type": "string"},
+    "audit_ref": {"type": "string"},
+    "reportable": {"type": "boolean"},
+    "report_due": {"type": "string"}
+  },
+  "allOf": [
+    {
+      "comment": "Art. 73 hook: serious/critical incidents are reportable.",
+      "if": {"properties": {"severity": {"enum": ["serious", "critical"]}}},
+      "then": {"properties": {"reportable": {"const": true}}}
+    }
+  ],
+  "additionalProperties": false
+}

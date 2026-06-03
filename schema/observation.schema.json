@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AOP observation",
+  "type": "object",
+  "required": ["type", "aop", "id", "agent", "ts", "state", "stimulus", "evidence", "autonomy"],
+  "properties": {
+    "type": {"const": "observation"},
+    "aop": {"type": "string"},
+    "id": {"type": "string"},
+    "agent": {"type": "string"},
+    "ts": {"type": "string"},
+    "state": {"enum": ["running", "idle", "blocked", "stalled", "stopped"]},
+    "stimulus": {"type": "string"},
+    "evidence": {"type": "string"},
+    "autonomy": {"type": "integer", "minimum": 0, "maximum": 4}
+  },
+  "additionalProperties": false
+}

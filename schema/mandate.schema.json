@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OCHP mandate",
+  "type": "object",
+  "required": ["type", "ochp", "id", "category", "cap", "period", "granted", "revoked"],
+  "properties": {
+    "type": {"type": "string", "enum": ["mandate"]},
+    "ochp": {"type": "string"},
+    "id": {"type": "string"},
+    "category": {"type": "string"},
+    "cap": {"type": "number"},
+    "period": {"type": "string", "enum": ["once", "daily", "weekly", "monthly"]},
+    "expires": {"type": "string"},
+    "granted": {"type": "string"},
+    "revoked": {"type": "boolean"},
+    "note": {"type": "string"}
+  }
+}
