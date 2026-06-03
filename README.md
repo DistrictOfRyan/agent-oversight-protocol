@@ -43,6 +43,9 @@ require as a byproduct.
 | [`schema/`](schema/) | JSON Schemas for all object types (machine-checkable) |
 | [`conformance.py`](conformance.py) | Dependency-free conformance suite (validate / certify / selftest) |
 | [`reference_demo.py`](reference_demo.py) | A complete, self-certifying L3 oversight episode |
+| [`examples/minimal_emitter.py`](examples/minimal_emitter.py) | A complete overseer in ~40 lines, no framework (vendor-neutrality proof) |
+| [`IMPLEMENTERS.md`](IMPLEMENTERS.md) | How to make your agent AOP-conformant |
+| [`GOVERNANCE.md`](GOVERNANCE.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) | Versioning, change process, how to contribute |
 | [`PROVENANCE.md`](PROVENANCE.md) | Authorship + SHA-256 priority anchor |
 
 ## Conformance
@@ -68,6 +71,13 @@ python conformance.py certify --dir <folder-of-an-implementation's-output>
 python conformance.py validate --type gate-decision --file my-decision.json
 ```
 No third-party dependencies — stdlib only.
+
+## Implement it
+
+Any agent loop can become AOP-conformant in a few lines — no HELM, no server, no
+dependency. See [`IMPLEMENTERS.md`](IMPLEMENTERS.md) and copy
+[`examples/minimal_emitter.py`](examples/minimal_emitter.py). Report a conforming
+implementation via an issue and it gets listed here.
 
 ## Status
 
