@@ -7,6 +7,9 @@ question matters: *is it supervised?* AOP makes that question resolve to a
 canonical, portable, third-party-verifiable answer — the way "is this connection
 encrypted?" resolves to TLS — regardless of who built the agent or the overseer.
 
+New here? Start with **[Who is watching your AI agents?](docs/why-agent-oversight.md)**
+for the plain-English introduction.
+
 AOP standardizes the **oversight loop**:
 
 ```
