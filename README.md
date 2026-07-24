@@ -93,6 +93,9 @@ set.
 python actuation_conformance.py --selftest   # must FAIL a broken adapter, or it proves nothing
 ```
 
+The full incident write-up, with the log evidence for every claim above:
+**[Blind for 20 days](docs/blind-for-20-days.md)**.
+
 ### Verify it yourself
 ```bash
 python conformance.py selftest        # proves both invariants + audit-chain + tamper rejection
