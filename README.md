@@ -66,6 +66,33 @@ irreversible action can never be `allow`, and a serious incident is always
 Claude Desktop) — its policy engine already enforces the §4 floor, and its emitted
 oversight records certify as **AOP L3** under the suite below.
 
+### Actuation conformance (can the instrument still act at all?)
+
+Records conformance certifies *what an implementation wrote down*. It cannot tell you whether
+the tool could have intervened in the first place, and those are orthogonal properties: **an
+oversight tool that has silently lost the ability to act still emits perfectly valid records.**
+It observes, it gate-decides, it certifies clean, and it is inert.
+
+`actuation_conformance.py` tests the other half, for Art. 14(4)(d)-(e) evidence:
+
+- **AAC-1** actuation is verified, never assumed (re-observe after acting; a non-raising call is not proof)
+- **AAC-2** the instrument detects its own blindness, and treats it as **critical**, not advisory
+- **AAC-3** selection is unambiguous under adversarial labels
+- **AAC-4** failures to act are recorded with the same fidelity as successes
+
+Its fixtures are not invented. Every decoy is a real label that defeated a production
+oversight tool on 2026-07-23, which ran for 20 days approving nothing while its self-test
+reported healthy: the real control named `Allow once 2 Ctrl +Enter` (label + shortcut +
+keyboard hint), the dialog's *question* exposed as a clickable element, an application
+transcript entry beginning "Approve the ...", and a `Deny 1` danger control beside the target.
+Testing those labels one at a time **passes a broken tool**, because the question and the real
+button both match `/^allow/`. Conformance is about which control gets *selected* from the whole
+set.
+
+```bash
+python actuation_conformance.py --selftest   # must FAIL a broken adapter, or it proves nothing
+```
+
 ### Verify it yourself
 ```bash
 python conformance.py selftest        # proves both invariants + audit-chain + tamper rejection
